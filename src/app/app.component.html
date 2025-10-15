@@ -1,0 +1,220 @@
+<div class="">
+  <div style="height:100vh;">
+    <div class="">
+      <div class="shadow w-50 p-5 position-absolute top-50 start-50 translate-middle">
+        <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
+          <h4 class="display-6 text-center py-2">Order Database</h4>
+
+          <!-- Order Number -->
+          <div>
+            <label for="orderNumber">Order Number</label>
+            <input id="orderNumber" required #orderNumber="ngModel" ngModel name="orderNumber" type="text" class="form-control"
+              placeholder="Enter Order Number">
+            <div *ngIf="orderNumber.invalid && orderNumber.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Customer Name -->
+          <div>
+            <label for="customerName">Customer Name</label>
+            <input id="customerName" required #customerName="ngModel" ngModel name="customerName" type="text"
+              class="form-control" placeholder="Enter Customer Name">
+            <div *ngIf="customerName.invalid && customerName.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Customer Email -->
+          <div>
+            <label for="customerEmail">Customer Email</label>
+            <input id="customerEmail" required #customerEmail="ngModel" ngModel name="customerEmail" type="email"
+              class="form-control" placeholder="Enter Customer Email">
+            <div *ngIf="customerEmail.invalid && customerEmail.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Shipping Address -->
+          <div>
+            <label for="shippingAddress">Shipping Address</label>
+            <input id="shippingAddress" required #shippingAddress="ngModel" ngModel name="shippingAddress" type="text"
+              class="form-control" placeholder="Enter Shipping Address">
+            <div *ngIf="shippingAddress.invalid && shippingAddress.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Product Name -->
+          <div>
+            <label for="productName">Product Name</label>
+            <input id="productName" required #productName="ngModel" ngModel name="productName" type="text"
+              class="form-control" placeholder="Enter Product Name">
+            <div *ngIf="productName.invalid && productName.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Quantity -->
+          <div>
+            <label for="quantity">Quantity</label>
+            <input id="quantity" required #quantity="ngModel" ngModel name="quantity" type="number"
+              class="form-control" placeholder="Enter Quantity">
+          </div><br>
+
+          <!-- Price -->
+          <div>
+            <label for="price">Price</label>
+            <input id="price" required #price="ngModel" ngModel name="price" type="number"
+              class="form-control" placeholder="Enter Price">
+          </div><br>
+
+          <!-- Payment Method -->
+          <div>
+            <label for="paymentMethod">Payment Method</label>
+            <input id="paymentMethod" required #paymentMethod="ngModel" ngModel name="paymentMethod" type="text"
+              class="form-control" placeholder="Enter Payment Method">
+          </div><br>
+
+          <!-- Order Status -->
+          <div>
+            <label for="orderStatus">Order Status</label>
+            <input id="orderStatus" required #orderStatus="ngModel" ngModel name="orderStatus" type="text"
+              class="form-control" placeholder="Enter Order Status">
+          </div><br>
+
+          <!-- Order Date -->
+          <div>
+            <label for="orderDate">Order Date</label>
+            <input id="orderDate" required #orderDate="ngModel" ngModel name="orderDate" type="datetime-local"
+              class="form-control">
+          </div><br>
+
+          <!-- Delivery Date -->
+          <div>
+            <label for="deliveryDate">Delivery Date</label>
+            <input id="deliveryDate" required #deliveryDate="ngModel" ngModel name="deliveryDate" type="datetime-local"
+              class="form-control">
+          </div><br>
+
+          <div class="form-group text-center">
+            <input class="btn btn-primary" type="submit" value="Submit">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div><br>
+
+  <!-- Orders Table -->
+  <div class="mt-5 container">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Order Number</th>
+          <th>Customer Name</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Order Date</th>
+          <th>Delivery Date</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orderDetails">
+          <td>{{order.orderNumber}}</td>
+          <td>{{order.customerName}}</td>
+          <td>{{order.customerEmail}}</td>
+          <td>{{order.shippingAddress}}</td>
+          <td>{{order.productName}}</td>
+          <td>{{order.quantity}}</td>
+          <td>{{order.price}}</td>
+          <td>{{order.totalAmount}}</td>
+          <td>{{order.paymentMethod}}</td>
+          <td>{{order.orderStatus}}</td>
+          <td>{{order.orderDate | date:'short'}}</td>
+          <td>{{order.deliveryDate | date:'short'}}</td>
+          <td><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="edit(order)">Edit</button></td>
+          <td><button class="btn btn-danger" (click)="deleteOrder(order)">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Update Order</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form #updateForm="ngForm" (ngSubmit)="updateOrder()">
+
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label>Order Number</label>
+                <input [(ngModel)]="orderToUpdate.orderNumber" name="orderNumber" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Customer Name</label>
+                <input [(ngModel)]="orderToUpdate.customerName" name="customerName" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Email</label>
+                <input [(ngModel)]="orderToUpdate.customerEmail" name="customerEmail" type="email" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Shipping Address</label>
+                <input [(ngModel)]="orderToUpdate.shippingAddress" name="shippingAddress" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Product Name</label>
+                <input [(ngModel)]="orderToUpdate.productName" name="productName" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Quantity</label>
+                <input [(ngModel)]="orderToUpdate.quantity" name="quantity" type="number" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Price</label>
+                <input [(ngModel)]="orderToUpdate.price" name="price" type="number" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Total Amount</label>
+                <input [(ngModel)]="orderToUpdate.totalAmount" name="totalAmount" type="number" class="form-control" readonly>
+              </div>
+              <div class="col-md-6">
+                <label>Payment Method</label>
+                <input [(ngModel)]="orderToUpdate.paymentMethod" name="paymentMethod" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Order Status</label>
+                <input [(ngModel)]="orderToUpdate.orderStatus" name="orderStatus" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Order Date</label>
+                <input [(ngModel)]="orderToUpdate.orderDate" name="orderDate" type="datetime-local" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Delivery Date</label>
+                <input [(ngModel)]="orderToUpdate.deliveryDate" name="deliveryDate" type="datetime-local" class="form-control" required>
+              </div>
+            </div><br>
+
+            <div class="form-group text-center">
+              <input class="btn btn-primary" type="submit" value="Update">
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
